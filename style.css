@@ -1,0 +1,446 @@
+/* ----------- ESTILOS GENERALES ----------- */
+body {
+    margin: 0;
+    padding: 0;
+    background: #111111;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+/* ----------- NAVBAR CENTRADA ----------- */
+.navbar {
+    width: 100%;
+    padding: 15px 25px;
+    background: #0d0c11;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 2px solid #ff4e8b;
+}
+
+.navbar .logo {
+    color: #ff4e8b;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar ul li a {
+    color: #00d6c2;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navbar ul li a:hover {
+    color: #ff4e8b;
+    text-shadow: 0 0 10px #ff4e8b;
+}
+
+/* ----------- CONTENEDOR CENTRAL ----------- */
+.container.centered {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* ----------- FORMULARIO ----------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+input {
+    padding: 10px;
+    background: #222222;
+    border: 2px solid #00d6c2;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff4e8b;
+    box-shadow: 0 0 10px rgba(255, 78, 139, 0.5);
+}
+
+button {
+    background: #ff4e8b;
+    border: none;
+    padding: 12px;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1e6d;
+    transform: translateY(-2px);
+}
+
+/* ----------- BUSCADOR ----------- */
+.search {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #1a1a1a;
+    color: white;
+    border: 2px solid #00d6c2;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.search:focus {
+    outline: none;
+    border-color: #ff4e8b;
+}
+
+/* ----------- TABLAS ----------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #00e5d4;
+    padding: 12px;
+    color: #000000;
+    font-size: 18px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+tr:hover {
+    background: #222;
+}
+
+/* ----------- BOTONES DE ACCIÓN ----------- */
+.btn-vendido,
+.btn-eliminar,
+.btnEliminar {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin: 0 5px;
+}
+
+.btn-vendido {
+    background: #00d6c2;
+    color: #000;
+}
+
+.btn-vendido:hover {
+    background: #00e5d4;
+    transform: translateY(-2px);
+}
+
+.btn-eliminar,
+.btnEliminar {
+    background: #ff1e6d;
+    color: white;
+}
+
+.btn-eliminar:hover,
+.btnEliminar:hover {
+    background: #ff0055;
+    transform: translateY(-2px);
+}
+
+/* ----------- NOTIFICACIONES CENTRADAS ----------- */
+.notificacion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: #000000;
+    border: 3px solid #00d6c2;
+    border-radius: 15px;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 10px 50px rgba(0, 214, 194, 0.5);
+    z-index: 9999;
+    min-width: 300px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.notificacion.mostrar {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.notificacion.exito {
+    border-color: #00d6c2;
+    box-shadow: 0 10px 50px rgba(0, 214, 194, 0.6);
+}
+
+.notificacion.alerta {
+    border-color: #ff4e8b;
+    box-shadow: 0 10px 50px rgba(255, 78, 139, 0.6);
+}
+
+.notificacion.info {
+    border-color: #ffaa00;
+    box-shadow: 0 10px 50px rgba(255, 170, 0, 0.6);
+}
+
+.notif-icon {
+    font-size: 3rem;
+    font-weight: bold;
+    animation: bounce 0.6s ease;
+}
+
+.notificacion.exito .notif-icon {
+    color: #00d6c2;
+    text-shadow: 0 0 20px #00d6c2;
+}
+
+.notificacion.alerta .notif-icon {
+    color: #ff4e8b;
+    text-shadow: 0 0 20px #ff4e8b;
+}
+
+.notificacion.info .notif-icon {
+    color: #ffaa00;
+    text-shadow: 0 0 20px #ffaa00;
+}
+
+.notif-texto {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ----------- RESPONSIVE TABLETS ----------- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+    
+    .navbar .logo {
+        font-size: 22px;
+    }
+    
+    .navbar ul {
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .navbar ul li a {
+        font-size: 16px;
+    }
+    
+    .container.centered {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 10px 8px;
+    }
+    
+    .btn-vendido,
+    .btn-eliminar {
+        padding: 6px 12px;
+        font-size: 14px;
+        margin: 3px;
+    }
+    
+    .notificacion {
+        min-width: 280px;
+        padding: 25px 30px;
+    }
+    
+    .notif-icon {
+        font-size: 2.5rem;
+    }
+    
+    .notif-texto {
+        font-size: 1.1rem;
+    }
+}
+
+/* ----------- RESPONSIVE MÓVILES ----------- */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px;
+    }
+    
+    .navbar .logo {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .navbar ul li a {
+        font-size: 16px;
+        display: block;
+        padding: 8px;
+    }
+    
+    .container.centered {
+        margin: 20px auto;
+        padding: 0 10px;
+        max-width: 100%;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    form {
+        gap: 10px;
+    }
+    
+    input, button, .search {
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    table {
+        font-size: 13px;
+        display: block;
+        overflow-x: auto;
+    }
+    
+    th, td {
+        padding: 8px 5px;
+        font-size: 13px;
+    }
+    
+    th {
+        font-size: 14px;
+    }
+    
+    .btn-vendido,
+    .btn-eliminar {
+        padding: 6px 10px;
+        font-size: 12px;
+        margin: 2px;
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    td button {
+        width: 100%;
+        margin: 3px 0;
+    }
+    
+    .notificacion {
+        min-width: 250px;
+        max-width: 90%;
+        padding: 20px 25px;
+    }
+    
+    .notif-icon {
+        font-size: 2rem;
+    }
+    
+    .notif-texto {
+        font-size: 1rem;
+    }
+}
+
+/* ----------- ACCESIBILIDAD ----------- */
+@media (max-width: 360px) {
+    .navbar .logo {
+        font-size: 18px;
+    }
+    
+    .navbar ul li a {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    .notificacion {
+        min-width: 220px;
+        padding: 18px 20px;
+    }
+    
+    .notif-icon {
+        font-size: 1.8rem;
+    }
+    
+    .notif-texto {
+        font-size: 0.95rem;
+    }
+}
+
+.contenido-centro{
+    align-items: center;
+    padding-left: 35%;
+    margin-top: 10%;
+    font-size: 170%;
+    
+}
+
+.logo-img {
+    margin-top: 20px;
+    width: 260px;      /* tamaño recomendado */
+    height: auto;
+    display: block;
+    margin-left: 15%;
+    margin-right: auto;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+    
